@@ -1,22 +1,28 @@
-# Valentine prompt site
+# Birthday Surprise Site
 
-Simple static site that asks "Will you be my Valentine?" with an evasive No button and an enlarging Yes button. Clicking Yes shows a GIF.
+Interactive birthday webpage with 3 gift wrappers to open:
 
-How to test locally:
+1. Gift clues display in sequence:
+	- Uh oh, not here...
+	- Almost there...
+	- Close enough...
+2. After all gifts are opened, a Happy Birthday reveal appears with:
+	- Celebration image
+	- Birthday GIF
+	- Confetti animation
 
-1. Open `index.html` in your browser, or from the project root run:
+## Run locally
+
+1. Open index.html directly in browser, or run:
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
 ```
 
-Deploy to GitHub Pages:
+2. Visit http://localhost:8000
 
-1. Create a repo and push these files.
-2. In the repository settings enable GitHub Pages from the `main` branch (root).
+## Files
 
-Files:
 - index.html
 - styles.css
 - script.js

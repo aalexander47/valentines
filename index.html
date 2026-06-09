@@ -3,45 +3,99 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Will you be my Valentine?</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <title>A Birthday Surprise For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="hero-bg" aria-hidden="true">
-    <i style="left:4%; font-size:56px; --start:120vh; animation-duration:20s; animation-delay:0s;">❤</i>
-    <i style="left:18%; font-size:48px; --start:90vh; animation-duration:18s; animation-delay:2s;">❤</i>
-    <i style="left:30%; font-size:72px; --start:140vh; animation-duration:26s; animation-delay:4s;">❤</i>
-    <i style="left:46%; font-size:60px; --start:100vh; animation-duration:22s; animation-delay:1s;">❤</i>
-    <i style="left:62%; font-size:68px; --start:160vh; animation-duration:28s; animation-delay:3s;">❤</i>
-    <i style="left:78%; font-size:44px; --start:110vh; animation-duration:16s; animation-delay:0.5s;">❤</i>
-  </div>
-  <div id="modal" class="modal">
-    <div class="card">
-        <div class="hearts" aria-hidden="true">
-          <i style="left:8%;animation-duration:12s;">❤</i>
-          <i style="left:22%;animation-duration:9s;">❤</i>
-          <i style="left:40%;animation-duration:11s;">❤</i>
-          <i style="left:60%;animation-duration:10s;">❤</i>
-          <i style="left:78%;animation-duration:13s;">❤</i>
-        </div>
-      <h1>Will you be my Valentine?</h1>
-      <p class="subtitle">Choose wisely 💘</p>
-      <div class="buttons">
-        <button id="yesBtn" class="btn yes">Yes</button>
-        <button id="noBtn" class="btn no">No</button>
-      </div>
-      <div id="caption" class="caption">no seems a bit shy 😈</div>
+  <div class="particles" aria-hidden="true" id="particles"></div>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <!-- Screen 1: Intro -->
+  <div class="screen screen-intro active" id="screenIntro">
+    <div class="intro-content">
+      <div class="intro-badge">✦ A Special Message ✦</div>
+      <h1 class="intro-title">You have a<br/><em>secret waiting.</em></h1>
+      <p class="intro-sub">A sealed envelope.<br/>One surprise inside.</p>
+      <button class="btn-begin" id="btnBegin">
+        <span class="btn-text">Begin the Journey</span>
+        <span class="btn-glow"></span>
+      </button>
     </div>
   </div>
 
-  <div id="celebrate" class="celebrate hidden">
-    <img id="gif" src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif" alt="Valentine GIF">
+  <!-- Screen 2: Envelope -->
+  <div class="screen screen-game" id="screenGame">
+    <div class="envelope-stage">
+      <p class="tap-hint" id="tapHint">Tap the seal to open</p>
+
+      <div class="envelope-scene" id="envelopeScene">
+        <!-- Shadow beneath -->
+        <div class="env-shadow"></div>
+
+        <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Open envelope">
+          <!-- Back panel -->
+          <div class="env-back"></div>
+
+          <!-- Letter (behind flap, rises up when opened) -->
+          <div class="letter" id="letter">
+            <div class="letter-inner">
+              <span class="letter-orn">✦</span>
+              <p class="letter-msg" id="letterMsg"></p>
+              <span class="letter-orn">✦</span>
+            </div>
+          </div>
+
+          <!-- Front lower panel (stays in place) -->
+          <div class="env-front"></div>
+
+          <!-- Flap (folds back on open) -->
+          <div class="env-flap" id="envFlap">
+            <div class="env-flap-inner"></div>
+          </div>
+
+          <!-- Wax seal (sits on flap seam) -->
+          <div class="wax-seal" id="waxSeal">
+            <div class="seal-ring"></div>
+            <div class="seal-body">
+              <svg viewBox="0 0 44 44" fill="none" class="seal-star">
+                <path d="M22 4l3.6 11.1H37l-9.5 6.9 3.6 11.1L22 26.2l-9.1 6.9 3.6-11.1L7 14.1h11.4z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-next hidden" id="btnNext">
+        <span>Open Next</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 
-  
+  <!-- Screen 3: Final Reveal -->
+  <div class="screen screen-reveal" id="screenReveal">
+    <div class="reveal-glow"></div>
+    <div class="reveal-content">
+      <div class="reveal-eyebrow">🎂 Today is your day</div>
+      <h2 class="reveal-title">Happy<br/><em>Birthday!</em></h2>
+      <p class="reveal-message">You found it. Every envelope led here — to this moment, just for you. May this year overflow with joy, warmth, and everything your heart desires.</p>
+      <div class="reveal-media">
+        <div class="media-card">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80" alt="Birthday cake" />
+        </div>
+        <div class="media-card">
+          <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Celebration" />
+        </div>
+      </div>
+      <div class="reveal-actions">
+        <button class="btn-celebrate" id="btnCelebrate">🎉 Celebrate Again</button>
+        <button class="btn-restart" id="btnRestart">Start Over</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
